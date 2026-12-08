@@ -1,44 +1,7 @@
 <html>
   <head>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-    <script>
-        AFRAME.registerComponent('dust', {
-        schema: {
-            count: {default: 3000},
-            area: {default: 40},     // width and depth, in metres
-            height: {default: 8},
-            size: {default: 0.04},
-            speed: {default: 0.5},   // metres per second
-            color: {type: 'color', default: '#e8c39e'}
-        },
-        init: function () {
-            const d = this.data;
-            const pos = new Float32Array(d.count * 3);
-            for (let i = 0; i < d.count; i++) {
-            pos[i*3]     = (Math.random() - 0.5) * d.area;
-            pos[i*3 + 1] = Math.random() * d.height;
-            pos[i*3 + 2] = (Math.random() - 0.5) * d.area;
-            }
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            const mat = new THREE.PointsMaterial({
-            color: d.color, size: d.size,
-            transparent: true, opacity: 0.6, depthWrite: false
-            });
-            this.el.setObject3D('dust', new THREE.Points(geo, mat));
-        },
-        tick: function (time, delta) {
-            const attr = this.el.getObject3D('dust').geometry.attributes.position;
-            const half = this.data.area / 2;
-            for (let i = 0; i < attr.count; i++) {
-            let x = attr.getX(i) + this.data.speed * delta / 1000;
-            if (x > half) x -= this.data.area;
-            attr.setX(i, x);
-            }
-            attr.needsUpdate = true;
-        }
-        });
-</script>
+    <script></script>
   </head>
 
   <body>
@@ -46,7 +9,8 @@
         background="color: #b8774a"
         fog="type: exponential; color: #b8774a; density: 0.03"
         shadow="type: pcfsoft"
-        vr-mode-ui="cardboardModeEnabled: true">
+        vr-mode-ui="cardboardModeEnabled: true"
+        sound="src: url(Guerrerro Colossal.ogg)>
       <a-assets>
         <a-asset-item id="Try_10" src="Try_10.glb"></a-asset-item>
       </a-assets>
