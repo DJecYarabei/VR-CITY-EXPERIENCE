@@ -1,0 +1,73 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script>
+        AFRAME.registerComponent('dust', {
+        schema: {
+            count: {default: 3000},
+            area: {default: 40},     // width and depth, in metres
+            height: {default: 8},
+            size: {default: 0.04},
+            speed: {default: 0.5},   // metres per second
+            color: {type: 'color', default: '#e8c39e'}
+        },
+        init: function () {
+            const d = this.data;
+            const pos = new Float32Array(d.count * 3);
+            for (let i = 0; i < d.count; i++) {
+            pos[i*3]     = (Math.random() - 0.5) * d.area;
+            pos[i*3 + 1] = Math.random() * d.height;
+            pos[i*3 + 2] = (Math.random() - 0.5) * d.area;
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            const mat = new THREE.PointsMaterial({
+            color: d.color, size: d.size,
+            transparent: true, opacity: 0.6, depthWrite: false
+            });
+            this.el.setObject3D('dust', new THREE.Points(geo, mat));
+        },
+        tick: function (time, delta) {
+            const attr = this.el.getObject3D('dust').geometry.attributes.position;
+            const half = this.data.area / 2;
+            for (let i = 0; i < attr.count; i++) {
+            let x = attr.getX(i) + this.data.speed * delta / 1000;
+            if (x > half) x -= this.data.area;
+            attr.setX(i, x);
+            }
+            attr.needsUpdate = true;
+        }
+        });
+</script>
+  </head>
+
+  <body>
+    <a-scene background="color: #b8774a"
+         fog="type: exponential; color: #b8774a; density: 0.03"
+         shadow="type: pcfsoft">
+      <a-assets>
+        <a-asset-item id="Try_10" src="Try_10.glb"></a-asset-item>
+      </a-assets>
+    <a-entity gltf-model="#Try_10" position="0 -20 0" scale="0.4 0.4 0.4"></a-entity>
+          <a-sky color="orange"></a-sky>
+            <!-- Low orange sun -->
+    <a-entity light="type: directional; color: #ffb066; intensity: 2.5;
+                    castShadow: true;
+                    shadowCameraLeft: -30; shadowCameraRight: 30;
+                    shadowCameraTop: 30; shadowCameraBottom: -30"
+                position="-20 8 -10"></a-entity>
+
+    <!-- Dim cool fill, so shadows aren't pure black -->
+    <a-entity light="type: ambient; color: #5a6080; intensity: 0.6"></a-entity>
+
+    <a-entity gltf-model="#model" shadow="cast: true; receive: true"></a-entity>
+
+    <a-entity dust></a-entity>
+    <a-entity id="rig" position="0 0 0">
+      <a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+      <a-entity laser-controls="hand: left"></a-entity>
+      <a-entity laser-controls="hand: right"></a-entity>
+    </a-entity>
+    </a-scene>
+  </body>
+</html>
