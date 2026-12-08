@@ -1,7 +1,16 @@
 <html>
   <head>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-    <script></script>
+    <script>
+
+      function startMusic() {
+        const el = document.querySelector('[sound]');
+        if (el.components.sound) el.components.sound.playSound();
+      }
+      window.addEventListener('click', startMusic, {once: true});
+      window.addEventListener('touchend', startMusic, {once: true});
+
+    </script>
   </head>
 
   <body>
