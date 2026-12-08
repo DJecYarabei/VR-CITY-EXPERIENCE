@@ -42,15 +42,18 @@
   </head>
 
   <body>
-    <a-scene background="color: #b8774a"
-         fog="type: exponential; color: #b8774a; density: 0.03"
-         shadow="type: pcfsoft">
+    <a-scene 
+        background="color: #b8774a"
+        fog="type: exponential; color: #b8774a; density: 0.03"
+        shadow="type: pcfsoft"
+        vr-mode-ui="cardboardModeEnabled: true">
       <a-assets>
         <a-asset-item id="Try_10" src="Try_10.glb"></a-asset-item>
       </a-assets>
-    <a-entity gltf-model="#Try_10" position="0 -20 0" scale="0.4 0.4 0.4"></a-entity>
+    <a-entity gltf-model="#Try_10" position="0 -20 -25" scale="0.5 0.5 0.5" rotation="0 180 0"></a-entity>
           <a-sky color="orange"></a-sky>
-            <!-- Low orange sun -->
+
+    <!-- Low orange sun -->
     <a-entity light="type: directional; color: #ffb066; intensity: 2.5;
                     castShadow: true;
                     shadowCameraLeft: -30; shadowCameraRight: 30;
@@ -62,7 +65,7 @@
 
     <a-entity gltf-model="#model" shadow="cast: true; receive: true"></a-entity>
 
-    <a-entity dust></a-entity>
+    <!-- a-entity dust></a-entity-->
     <a-entity id="rig" position="0 0 0">
       <a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
       <a-entity laser-controls="hand: left"></a-entity>
